@@ -15,7 +15,7 @@ const RecentTransactions = memo(function RecentTransactions({ onAdd }) {
   return (
     <div className="card" style={{ padding: "20px 22px" }}>
       {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18 }}>
+      <div className="recent-tx-header" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18, gap: 12 }}>
         <div>
           <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--text-1)" }}>Recent Transactions</h3>
           <p style={{ fontSize: 12, color: "var(--text-3)", marginTop: 3 }}>Latest financial activity</p>
@@ -52,7 +52,7 @@ const RecentTransactions = memo(function RecentTransactions({ onAdd }) {
             const income = tx.type === "income";
             const isLast = i === recent.length - 1;
             return (
-              <div key={tx.id} style={{
+              <div key={tx.id} className="tx-item" style={{
                 display: "flex", alignItems: "center", gap: 14,
                 padding: "12px 8px",
                 borderBottom: isLast ? "none" : "1px solid var(--border)",
@@ -95,6 +95,13 @@ const RecentTransactions = memo(function RecentTransactions({ onAdd }) {
           })}
         </div>
       )}
+      <style>{`
+        @media (max-width: 500px) {
+          .recent-tx-header { flex-direction: column !important; align-items: flex-start !important; }
+          .tx-item { padding: 12px 2px !important; gap: 8px !important; }
+          .tx-item p { font-size: 12px !important; }
+        }
+      `}</style>
     </div>
   );
 });

@@ -8,8 +8,20 @@ import { useTransactionStats } from "@/hooks/useTransactionStats";
 import {
   TrendingUp, TrendingDown, Target, Zap,
   AlertCircle, CheckCircle, Info, Star, Brain,
-  ShoppingBag, ArrowUp, ArrowDown,
+  ShoppingBag, ArrowUp, ArrowDown, Utensils, Monitor, Car, Briefcase, Activity, Package
 } from "lucide-react";
+
+// Category icon map
+const getCategoryIcon = (cat) => {
+  const c = (cat || "").toLowerCase();
+  if (c.includes("food") || c.includes("dining")) return Utensils;
+  if (c.includes("util")) return Zap;
+  if (c.includes("shop")) return ShoppingBag;
+  if (c.includes("entertain")) return Monitor;
+  if (c.includes("trans")) return Car;
+  if (c.includes("health")) return Activity;
+  return Package;
+};
 
 // Lazy-load heavy chart
 const MonthlyExpensesBar = lazy(() => import("@/components/charts/MonthlyExpensesBar"));
@@ -209,20 +221,22 @@ export default function InsightsPage() {
     <div style={{ minHeight:"100vh", background:"var(--bg-page)", display:"flex" }}>
       <Sidebar />
 
-      <div style={{ marginLeft:260, flex:"1 1 0%", minWidth:0, display:"flex", flexDirection:"column" }}>
+      <div className="main-content" style={{ marginLeft:260, flex:"1 1 0%", minWidth:0, display:"flex", flexDirection:"column", transition: "margin-left .28s" }}>
         <Navbar />
 
         <main style={{ flex:1, padding:"28px 28px 60px" }}>
 
           {/* ── Header ───────────────────────────────── */}
-          <div className="anim-1" style={{ marginBottom:28 }}>
-            <h1 style={{ fontSize:26, fontWeight:800, color:"var(--text-1)", letterSpacing:"-0.4px" }}>
-              Financial Insights
-            </h1>
-            <p style={{ fontSize:13, color:"var(--text-3)", marginTop:5, display:"flex", alignItems:"center", gap:6 }}>
-              <Brain style={{ width:13, height:13, color:"#a78bfa" }} />
-              AI-powered analysis of your spending patterns
-            </p>
+          <div className="anim-1 header-container" style={{ marginBottom:28 }}>
+            <div className="header-text">
+              <h1 className="page-title" style={{ fontSize:26, fontWeight:800, color:"var(--text-1)", letterSpacing:"-0.4px" }}>
+                Financial Insights
+              </h1>
+              <p className="page-subtitle" style={{ fontSize:13, color:"var(--text-3)", marginTop:5, display:"flex", alignItems:"center", gap:6 }}>
+                <Brain style={{ width:13, height:13, color:"#a78bfa" }} />
+                AI-powered analysis of your spending patterns
+              </p>
+            </div>
           </div>
 
           {!stats ? (
@@ -270,7 +284,7 @@ export default function InsightsPage() {
 
                 {/* Top Spending Category */}
                 <StatCard
-                  icon={ShoppingBag}
+                  icon={getCategoryIcon(stats.topCategory.name)}
                   label="Top Expense"
                   value={stats.topCategory.name}
                   sub={`${stats.topCategory.pct.toFixed(1)}% of spending · ${fmtD(stats.topCategory.total)}`}
@@ -300,7 +314,7 @@ export default function InsightsPage() {
               </div>
 
               {/* ── Row 3: Category Breakdown + Smart Insights ── */}
-              <div className="anim-4" style={{
+              <div className="anim-4 grid-2-col" style={{
                 display:"grid", gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr)",
                 gap:16,
               }}>
@@ -360,12 +374,18 @@ export default function InsightsPage() {
 
       <style>{`
         @media (max-width:1100px) {
+          .main-content { margin-left: 0 !important; width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
+          body { max-width: 100vw; overflow-x: hidden; }
           [style*="1fr 1fr 1fr 1fr"] { grid-template-columns: repeat(2,1fr) !important; }
-          [style*="minmax(0,1fr) minmax(0,1fr)"] { grid-template-columns: 1fr !important; }
+          .grid-2-col { grid-template-columns: 1fr !important; }
         }
         @media (max-width:640px) {
           [style*="1fr 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
           main { padding: 20px 16px 80px !important; }
+          .page-title { font-size: 22px !important; text-align: center !important; }
+          .header-container { display: flex; flex-direction: column; align-items: center; }
+          .header-text { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+          .page-subtitle { justify-content: center !important; }
         }
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>

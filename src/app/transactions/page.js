@@ -148,16 +148,16 @@ export default function TransactionsPage() {
     <div style={{ minHeight: "100vh", background: "var(--bg-page)", display: "flex" }}>
       <Sidebar />
 
-      <div style={{ marginLeft: 260, flex: "1 1 0%", minWidth: 0, display: "flex", flexDirection: "column" }}>
+      <div className="main-content" style={{ marginLeft: 260, flex: "1 1 0%", minWidth: 0, display: "flex", flexDirection: "column", transition: "margin-left .28s" }}>
         <Navbar />
 
         <main style={{ flex: 1, padding: "28px 28px 60px" }}>
 
           {/* ── Page Header ─── */}
           <div className="anim-1" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, marginBottom: 24, flexWrap: "wrap" }}>
-            <div>
-              <h1 style={{ fontSize: 26, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px" }}>Transactions</h1>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6, flexWrap: "wrap" }}>
+            <div className="header-text">
+              <h1 className="page-title" style={{ fontSize: 26, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px" }}>Transactions</h1>
+              <div className="page-subtitle" style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 13, color: "var(--text-3)" }}>
                   {txs.length} transaction{txs.length !== 1 ? "s" : ""}
                 </span>
@@ -168,7 +168,7 @@ export default function TransactionsPage() {
               </div>
             </div>
 
-            <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+            <div className="header-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}>
               {/* Export */}
               <div ref={exportRef} style={{ position: "relative" }}>
                 <button onClick={() => setExportOpen(o => !o)} style={{
@@ -286,9 +286,9 @@ export default function TransactionsPage() {
             </div>
 
             {/* Filter row */}
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div className="filter-row" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               {/* Type chips */}
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <div className="filter-item" style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <Filter style={{ width: 13, height: 13, color: "var(--text-4)" }} />
                 <span style={{ fontSize: 12, color: "var(--text-4)", marginRight: 2 }}>Type</span>
                 {[
@@ -304,10 +304,10 @@ export default function TransactionsPage() {
               </div>
 
               {/* Divider */}
-              <div style={{ width: 1, height: 24, background: "var(--border)", flexShrink: 0 }} />
+              <div className="filter-divider" style={{ width: 1, height: 24, background: "var(--border)", flexShrink: 0 }} />
 
               {/* Category custom select */}
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div className="filter-item" style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <SlidersHorizontal style={{ width: 13, height: 13, color: "var(--text-4)" }} />
                 <span style={{ fontSize: 12, color: "var(--text-4)" }}>Category</span>
                 <CustomSelect
@@ -319,7 +319,7 @@ export default function TransactionsPage() {
               </div>
 
               {/* Sort custom select */}
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div className="filter-item" style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ fontSize: 12, color: "var(--text-4)" }}>Sort</span>
                 <CustomSelect
                   value={filters.sortBy}
@@ -349,22 +349,23 @@ export default function TransactionsPage() {
           {/* ── Table ─────────────────────────────────────── */}
           <div className="anim-3" style={{
             background: "var(--bg-card)", border: "1px solid var(--border)",
-            borderRadius: 16,
+            borderRadius: 16, overflowX: "auto", overflowY: "hidden", WebkitOverflowScrolling: "touch"
           }}>
-            {/* Table header */}
-            <div style={{
-              display: "grid", gridTemplateColumns: "minmax(0,2.5fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) 40px",
-              padding: "12px 20px", gap: 8,
-              background: "var(--bg-surface)", borderBottom: "1px solid var(--border)",
-              borderRadius: "16px 16px 0 0",
-            }}>
-              {["Description", "Category", "Date", "Amount", ""].map((h, i) => (
-                <span key={i} style={{
-                  fontSize: 11, fontWeight: 700, color: "var(--text-4)",
-                  textTransform: "uppercase", letterSpacing: ".08em",
-                }}>{h}</span>
-              ))}
-            </div>
+            <div style={{ minWidth: 640 }}>
+              {/* Table header */}
+              <div style={{
+                display: "grid", gridTemplateColumns: "minmax(0,2.3fr) minmax(130px,1.2fr) minmax(0,1.1fr) minmax(0,1.1fr) 40px",
+                padding: "12px 20px", gap: 8,
+                background: "var(--bg-surface)", borderBottom: "1px solid var(--border)",
+                borderRadius: "16px 16px 0 0",
+              }}>
+                {["Description", "Category", "Date", "Amount", ""].map((h, i) => (
+                  <span key={i} style={{
+                    fontSize: 11, fontWeight: 700, color: "var(--text-4)",
+                    textTransform: "uppercase", letterSpacing: ".08em",
+                  }}>{h}</span>
+                ))}
+              </div>
 
             {/* Empty state */}
             {txs.length === 0 && (
@@ -396,7 +397,7 @@ export default function TransactionsPage() {
                 <div key={tx.id}
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "minmax(0,2.5fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) 40px",
+                    gridTemplateColumns: "minmax(0,2.3fr) minmax(130px,1.2fr) minmax(0,1.1fr) minmax(0,1.1fr) 40px",
                     padding: "14px 20px", gap: 8,
                     borderBottom: i < txs.length - 1 ? "1px solid var(--border)" : "none",
                     alignItems: "center", transition: "background .12s",
@@ -479,6 +480,9 @@ export default function TransactionsPage() {
                 </div>
               );
             })}
+            
+            {/* End of horizontally scrollable table wrapper */}
+            </div>
           </div>
 
         </main>
@@ -536,8 +540,18 @@ export default function TransactionsPage() {
           to   { opacity: 1; transform: translateY(0) scale(1); }
         }
         @media (max-width: 900px) {
-          [style*="marginLeft: 260"] { margin-left: 0 !important; }
+          .main-content { margin-left: 0 !important; width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
+          body { max-width: 100vw; overflow-x: hidden; }
           main { padding: 20px 16px 80px !important; }
+        }
+        @media (max-width: 600px) {
+          .filter-row { display: grid !important; grid-template-columns: 1fr; gap: 12px !important; }
+          .filter-divider { display: none !important; }
+          .filter-item { width: 100%; }
+          .page-title { font-size: 22px !important; text-align: center !important; }
+          .header-text { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+          .page-subtitle { justify-content: center !important; }
+          .header-actions { width: 100%; justify-content: center !important; }
         }
       `}</style>
     </div>

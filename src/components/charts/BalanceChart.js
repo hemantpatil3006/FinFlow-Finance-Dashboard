@@ -43,7 +43,7 @@ const BalanceChart = memo(function BalanceChart() {
           ))}
         </div>
       </div>
-      <div style={{ width:"100%", height:260 }}>
+      <div style={{ width:"100%", height:260, touchAction: "pan-y" }}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={balanceOverTime} margin={{ top:4, right:4, left:-18, bottom:0 }}>
             <defs>

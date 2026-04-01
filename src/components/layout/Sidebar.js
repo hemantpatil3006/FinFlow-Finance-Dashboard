@@ -92,7 +92,7 @@ const Sidebar = memo(function Sidebar() {
       </aside>
 
       {/* Mobile bottom nav */}
-      <nav style={{ position:"fixed", bottom:0, left:0, right:0, zIndex:50, display:"none", background:"var(--sidebar-bg)", backdropFilter:"blur(16px)", borderTop:"1px solid var(--border)", padding:"8px 12px", justifyContent:"space-around", alignItems:"center" }}
+      <nav style={{ position:"fixed", bottom:0, left:0, right:0, zIndex:9999, display:"none", background:"var(--sidebar-bg)", backdropFilter:"blur(16px)", WebkitBackdropFilter:"blur(16px)", borderTop:"1px solid var(--border)", padding:"8px 12px calc(8px + env(safe-area-inset-bottom)) 12px", justifyContent:"space-around", alignItems:"center" }}
         className="show-mobile-nav">
         {NAV.map(({ label, Icon, href }) => {
           const active = pathname === href;
@@ -113,6 +113,7 @@ const Sidebar = memo(function Sidebar() {
         @media (max-width: 1023px) {
           .hidden-mobile { display: none !important; }
           .show-mobile-nav { display: flex !important; }
+          body { padding-bottom: 70px !important; }
         }
       `}</style>
     </>

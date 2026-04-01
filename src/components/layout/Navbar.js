@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Bell, Search, ChevronDown, User, Settings, LogOut, Shield, Eye, Sun, Moon, Sparkles } from "lucide-react";
+import { Bell, Search, ChevronDown, User, Settings, LogOut, Shield, Eye, Sun, Moon, Sparkles, Wallet } from "lucide-react";
 import { setRole, selectRole } from "@/store/roleSlice";
 import { toggleTheme, selectTheme } from "@/store/themeSlice";
 import { userProfile } from "@/data/mockData";
@@ -71,7 +71,7 @@ export default function Navbar() {
   ), []);
 
   return (
-    <header style={{
+    <header className="navbar-header" style={{
       position:"sticky", top:0, zIndex:30, height:68,
       background:"var(--navbar-bg)", backdropFilter:"blur(18px)",
       WebkitBackdropFilter:"blur(18px)",
@@ -80,8 +80,15 @@ export default function Navbar() {
       padding:"0 28px", gap:16,
     }}>
 
+      {/* Mobile Logo */}
+      <div className="navbar-mobile-logo" style={{ display:"none", alignItems:"center", gap:8, overflow:"hidden" }}>
+        <div style={{ width:32, height:32, borderRadius:8, flexShrink:0, background:"linear-gradient(135deg,#3b82f6,#8b5cf6)", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 4px 10px rgba(59,130,246,0.3)" }}>
+          <Wallet style={{width:16,height:16,color:"#fff"}}/>
+        </div>
+      </div>
+
       {/* Search */}
-      <div style={{ position:"relative", flex:"1 1 auto", maxWidth:320, display:"flex", alignItems:"center" }}>
+      <div className="navbar-search" style={{ position:"relative", flex:"1 1 auto", maxWidth:320, display:"flex", alignItems:"center" }}>
         <Search style={{ position:"absolute", left:11, width:14, height:14, color:"var(--text-3)" }} />
         <input type="text" placeholder="Search transactions…"
           style={{
@@ -96,13 +103,13 @@ export default function Navbar() {
       </div>
 
       {/* Right group */}
-      <div style={{ display:"flex", alignItems:"center", gap:6, flexShrink:0 }}>
+      <div style={{ display:"flex", alignItems:"center", gap:6, flexShrink:0, marginLeft:"auto" }}>
 
         {/* Role Switcher */}
         <div ref={roleRef} style={{ position:"relative" }}>
           <button
             onClick={() => setRoleOpen(o => !o)}
-            className={roleSwitching ? "role-switching" : ""}
+            className={`role-btn ${roleSwitching ? "role-switching" : ""}`}
             style={{
               display:"flex", alignItems:"center", gap:7, padding:"7px 12px",
               background: roleSwitching ? `${activeRole.color}12` : "var(--bg-card)",
@@ -115,12 +122,11 @@ export default function Navbar() {
             onMouseEnter={e => { if(!roleSwitching) e.currentTarget.style.borderColor = "var(--border-hover)"; }}
             onMouseLeave={e => { if(!roleSwitching) e.currentTarget.style.borderColor = roleSwitching ? activeRole.color : "var(--border)"; }}
           >
-            {/* Animated icon */}
-            <span style={{ display:"inline-flex", transition:"transform .35s cubic-bezier(.34,1.56,.64,1)",
+            <span className="role-icon-wrapper" style={{ display:"inline-flex", transition:"transform .35s cubic-bezier(.34,1.56,.64,1)",
               transform: roleSwitching ? "rotate(360deg) scale(1.2)" : "none" }}>
               <activeRole.Icon style={{ width:13, height:13, color:activeRole.color }} />
             </span>
-            <span style={{ transition:"opacity .2s", opacity: roleSwitching ? 0.5 : 1 }}>
+            <span className="role-label-text" style={{ transition:"opacity .2s", opacity: roleSwitching ? 0.5 : 1 }}>
               {activeRole.label}
             </span>
             {roleSwitching && (
@@ -131,7 +137,7 @@ export default function Navbar() {
           </button>
 
           {roleOpen && (
-            <div style={{
+            <div className="mobile-dropdown" style={{
               ...dropStyle, minWidth:220,
               animation:"dropIn .2s cubic-bezier(.4,0,.2,1) both",
             }}>
@@ -186,6 +192,24 @@ export default function Navbar() {
             from { opacity:0; transform:translateY(-8px) scale(.97); }
             to   { opacity:1; transform:translateY(0)   scale(1);    }
           }
+          @media (max-width: 900px) {
+            .navbar-header { padding: 0 16px !important; gap: 8px !important; }
+            .navbar-search { display: none !important; }
+            .navbar-mobile-logo { display: flex !important; }
+            .role-label-text { display: none !important; }
+            .role-btn { padding: 7px 8px !important; }
+            .profile-text-block { display: none !important; }
+            .profile-chevron { display: none !important; }
+            .mobile-dropdown {
+              position: fixed !important;
+              top: 76px !important;
+              left: 16px !important;
+              right: 16px !important;
+              width: calc(100vw - 32px) !important;
+              min-width: 0 !important;
+              box-shadow: 0 40px 100px rgba(0,0,0,0.8) !important;
+            }
+          }
         `}</style>
 
         {/* Theme Toggle */}
@@ -233,15 +257,15 @@ export default function Navbar() {
               color:"#fff", fontSize:13, fontWeight:700,
               boxShadow:"0 4px 12px rgba(59,130,246,0.3)",
             }}>{userProfile.avatar}</div>
-            <div style={{ textAlign:"left" }}>
-              <p style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", lineHeight:1.2 }}>{userProfile.name}</p>
-              <p style={{ fontSize:11, color:"var(--text-3)", marginTop:1 }}>{userProfile.email}</p>
+            <div className="profile-text-block" style={{ textAlign:"left" }}>
+              <p style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", lineHeight:1.2, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:"160px" }}>{userProfile.name}</p>
+              <p style={{ fontSize:11, color:"var(--text-3)", marginTop:1, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:"160px" }}>{userProfile.email}</p>
             </div>
-            <ChevronDown style={{ width:12, height:12, color:"var(--text-3)", transform:profileOpen?"rotate(180deg)":"none", transition:"transform .2s" }} />
+            <ChevronDown className="profile-chevron" style={{ width:12, height:12, color:"var(--text-3)", transform:profileOpen?"rotate(180deg)":"none", transition:"transform .2s" }} />
           </button>
 
           {profileOpen && (
-            <div style={{ ...dropStyle, minWidth:220 }}>
+            <div className="mobile-dropdown" style={{ ...dropStyle, minWidth:220 }}>
               <div style={{ padding:"12px 16px", borderBottom:"1px solid var(--border)" }}>
                 <p style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{userProfile.name}</p>
                 <p style={{ fontSize:11, color:"var(--text-3)", marginTop:2 }}>{userProfile.email}</p>
