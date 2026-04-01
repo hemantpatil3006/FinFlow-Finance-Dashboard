@@ -71,7 +71,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── Summary Cards ────────────────────────────────── */}
-          <div className="anim-2" style={{
+          <div className="anim-2 grid-cards" style={{
             display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
             gap: 16, marginBottom: 20,
           }}>
@@ -82,7 +82,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── Charts ─────────────────────────────────────── */}
-          <div className="anim-3" style={{
+          <div className="anim-3 grid-charts" style={{
             display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)",
             gap: 16, marginBottom: 20,
           }}>
@@ -104,12 +104,9 @@ export default function DashboardPage() {
         @media (max-width: 900px) {
           .main-content { margin-left: 0 !important; width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
           body { max-width: 100vw; overflow-x: hidden; }
-          [style*="repeat(4"] { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
-          [style*="2fr) minmax(0, 1fr)"] { grid-template-columns: 1fr !important; }
           main { padding: 20px 16px 80px !important; }
         }
         @media (max-width: 500px) {
-          [style*="repeat(4"] { grid-template-columns: 1fr !important; }
           .page-title { font-size: 22px !important; text-align: center !important; }
           .header-text { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
           .page-subtitle { justify-content: center !important; }
